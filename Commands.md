@@ -10,15 +10,15 @@ This enforces the Command design pattern, making commands easier to read, unders
 
 Example class:
 
-	@CommandLabel("cd")
+	@CommandLabel("warp") // REQUIRED
 	@CommandRequiredArgs(0) // if 0, can leave out
-	@CommandUsage("/myCommand cd") // optional; displayed if given insufficient arguments or execute returns false
-	@CommandPermission("myPlugin.myCommand.cd") // permission required to execute the command, optional
-	public class CommandC extends SubCommand{
+	@CommandUsage("/plot warp") // displayed if given insufficient arguments or execute returns false, optional
+	@CommandPermission("myPlugin.plot.warp") // permission required to execute the command, optional
+	public class PlotWarpCommand extends SubCommand{
 		@Override
 		public boolean execute(CommandSender sender, String... args) {
 			// do your magic here
-			return true; // if command was used correctly
+			return true; // if command was used correctly, can return false to display usage
 		}
 	}
 
