@@ -7,6 +7,7 @@ This section is pretty straight-forward. With the FileLogger class, you can:
 - Keep generic text logs, by assigning a new FileLogger to a field using **new FileLogger(plugin, String logTitle)**, then using that field to call **logger.log(String line)**
 
 e.g.
+
     FileLogger logger = new FileLogger(plugin, "MinigameWins");
     logger.log(logger.getTimestampShort() + " Jono won the minigame");
 
