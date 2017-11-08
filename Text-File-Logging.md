@@ -11,4 +11,4 @@ e.g.
     FileLogger logger = new FileLogger(plugin, "MinigameWins");
     logger.log(logger.getTimestampShort() + " Jono won the minigame");
 
-All log names are time-stamped with the creation time.
+All log names are time-stamped with the creation time, and are stored in your plugin's data folder
