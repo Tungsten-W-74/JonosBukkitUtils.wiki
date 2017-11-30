@@ -16,10 +16,10 @@ Example class:
 	@CommandPermission("myPlugin.plot.warp") // permission required to execute the command, optional
 	public class PlotWarpCommand extends SubCommand{
 		@Override
-		public boolean execute(CommandSender sender, String... args) {
+		public void execute(CommandSender sender, Set<String> flags, String... args) {
 			// do your magic here
-			return true; // if command was used correctly, can return false to display usage
 		}
 	}
 
 - You can also add the @CommandExecutorPlayerOnly annotation to your command executor
+- flags can be entered anywhere in the command and is denoted in-game by -{flag}
