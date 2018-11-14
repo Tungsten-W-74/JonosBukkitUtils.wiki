@@ -21,4 +21,3 @@ To create your database, simply extends the SqlDatabase class
 - **removeTable(String tableName)**, also known as dropping tables
 - **getColumns(String tableName)**
 - adding and removing multiple columns at once
-- An example **SqlMessageQueue**, which uses the **SqlApi** to store and send messages to offline players when they come online.
