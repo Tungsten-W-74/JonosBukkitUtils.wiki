@@ -1,16 +1,24 @@
 # Sql Api
 
-Want to use dynamic SQL databases, protecting your plugin's data from server crashes, but don't want to learn SQL syntax? well too bad! To use this api, you still need to write your own SQL statements as Strings. However, this api simplifies the JDBC driver a lot, making your life easier.
+Want to use dynamic SQL databases, protecting your plugin's data from server crashes, but don't want to learn SQL syntax? If you can decipher the ORM stuff, then you're in luck. Otherwise, too bad! However, this api simplifies the JDBC driver a lot, making your life easier.
 
-This library offers the following features: 
+### Example usage
+To create your database, simply extends the SqlDatabase class
+
+- [Example 1 - Basic Usage](https://github.com/Jonodonozym/gcBoosters/blob/master/src/jdz/gcBoosters/data/BoosterDatabase.java)
+- [Example 2 - Beta ORM Database](https://github.com/Jonodonozym/JonosBukkitUtils/blob/master/src/jdz/bukkitUtils/messengers/OfflineMessengerSQL.java), [ORM data class](https://github.com/Jonodonozym/JonosBukkitUtils/blob/master/src/jdz/bukkitUtils/messengers/Message.java)
+
+### Features
 - Automatically generates an sqlConfig.yml file the first time you run your plugin
-- **new SqlApi(plugin)**, connect to an SQL database using said config file.
 - Auto-reconnects if the connection temporarily drops
-- **getRows(String query)**, fetches rows as a List<String[]>, where a String[] is a single row.
-- **executeUpdate(String update)**, execute updates such as insertions using ;
-- **getColumns(String tableName)**
+- Basic ORM model
+- **query(String query)**, fetches rows as a List<SQLRow>, where a SQLRow is a single row.
+- **update(String update)**, execute updates such as insertions
+- **updateAsync(String update)**, like update but ***CRITICAL*** when doing updates on the fly
+- **executeTransaction(Transaction t)**, for transactional updates
+- **addTable(String tableName, SqlColumn[] columns)**, adds **or updates an existing** table's columns
 - **hasTable(String tableName)**
-- **addTable(String tableName, SqlColumn[] columns)**
 - **removeTable(String tableName)**, also known as dropping tables
+- **getColumns(String tableName)**
 - adding and removing multiple columns at once
 - An example **SqlMessageQueue**, which uses the **SqlApi** to store and send messages to offline players when they come online.
