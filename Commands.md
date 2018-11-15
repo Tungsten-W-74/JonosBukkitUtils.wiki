@@ -10,16 +10,24 @@ This enforces the Command design pattern, making commands easier to read, unders
 
 Example class:
 
-	@CommandLabel("warp") // REQUIRED
-	@CommandRequiredArgs(0) // if 0, can leave out
-	@CommandUsage("/plot warp") // displayed if given insufficient arguments or execute returns false, optional
-	@CommandPermission("myPlugin.plot.warp") // permission required to execute the command, optional
-	public class PlotWarpCommand extends SubCommand{
-		@Override
-		public void execute(CommandSender sender, Set<String> flags, String... args) {
-			// do your magic here
-		}
+```
+@CommandLabel("warp") // REQUIRED
+@CommandUsage("/plot warp [target]") // displayed if given insufficient arguments, optional
+@CommandPermission("myPlugin.plot.warp")
+public class PlotWarpCommand extends SubCommand {
+
+	@CommandMethod
+	public void warpToOwn(Player sender) {
+		warpToTarget(sender, sender);
 	}
 
-- You can also add the @CommandExecutorPlayerOnly annotation to your command executor
-- flags can be entered anywhere in the command and is denoted in-game by -{flag}
+	@CommandMethod
+	public void warpToTarget(CommandSender sender, OfflinePlayer target) {
+		// do your magic here
+	}
+}
+```
+
+In this example, players can use `/plot warp` to warp to their own plot, or `/plot warp [playername]` to warp to a specific player's plot.
+
+There are lots of other annotations you can use for things like command executor permissions. Check out the [repo folder](https://github.com/Jonodonozym/JonosBukkitUtils/tree/master/src/jdz/bukkitUtils/commands/annotations) for more details
