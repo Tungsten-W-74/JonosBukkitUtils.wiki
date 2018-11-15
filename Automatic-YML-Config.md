@@ -5,14 +5,15 @@ Every single time you use a config.yml file, you always need to write code to lo
 - Generates new .yml files and sets default values on the fly
 - Reloads config dynamically whenever the ConfigReloadEvent is called
 - @NotConfig to ignore fields
+- works with public static fields
 
 ## Example
 
 ```
 public class MyConfig extends AutoConfig {
-  public static final int A = 5;
-  public static final String B = "Test";
-  @NotConfig public static final int C = 10;
+  public static int A = 5;
+  public static String B = "Test";
+  @NotConfig public static int C = 10;
 }
 ```
 
@@ -25,7 +26,7 @@ and you're done! If you don't want to use the ConfigReloadEvent, instead manuall
 ```
 var config = new MyConfig();
 config.reloadConfig();
-config.A= 10;
+MyConfig.A = 10;
 config.saveChanges();
 ```
 
