@@ -5,17 +5,18 @@ Every single time you use a config.yml file, you always need to write code to lo
 - Generates new .yml files and sets default values on the fly
 - Reloads config dynamically whenever the ConfigReloadEvent is called
 - @NotConfig to ignore fields
-- works with public static fields
+- works with static fields - removes excess code from singleton pattern
 
 ## Example
 
 ```
 public class MyConfig extends AutoConfig {
-  public static int A = 5;
-  public static String B = "Test";
-  @NotConfig public static int C = 10;
+  @Getter @Setter private static int A = 5;
+  @Getter @Setter private static String B = "Test";
+  @Getter @Setter @NotConfig private static int C = 10;
 }
 ```
+(Getter and Setter annotations are from Lombok)
 
 then in your plugin's `onEnable`, you can do:
 ```
@@ -26,7 +27,7 @@ and you're done! If you don't want to use the ConfigReloadEvent, instead manuall
 ```
 var config = new MyConfig();
 config.reloadConfig();
-MyConfig.A = 10;
+config.setA(10);
 config.saveChanges();
 ```
 
