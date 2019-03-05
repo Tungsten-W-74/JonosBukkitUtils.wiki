@@ -4,7 +4,9 @@ Welcome to the wiki for JBU. This contains most of the features available in thi
 
 # Maven Installation
 First, obtain the .jar for JBU, then run the command:
-mvn install:install-file -Dfile=**{PATH TO JBU JAR}** -Dpackaging=jar -DgroupId=jdz.bukkitUtils -DartifactId=JonosBukkitUtils -Dversion=**{INSERT DESIRED VERSION HERE}**
+```
+mvn install:install-file -Dfile={PATH TO JBU JAR} -Dpackaging=jar -DgroupId=jdz.bukkitUtils -DartifactId=JonosBukkitUtils -Dversion={INSERT DESIRED VERSION HERE
+```
 
 Then to use JBU in any maven project, just add the following dependency: 
 ```
