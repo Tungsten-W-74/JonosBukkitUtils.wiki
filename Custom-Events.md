@@ -1,7 +1,7 @@
 JBU adds a bunch of custom events to bukkit. Check out the [Repo folder](src/jdz/bukkitUtils/components/events/custom) for an up to date list.
 
 ## Custom Interface
-I've also written a custom abstract [Event](../../blob/master/src/jdz/bukkitUtils/components/events/Event.java) class, and [Cancellable](../../blob/master/src/jdz/bukkitUtils/components/events/Cancellable.java) and [Listener](https://github.com/Jonodonozym/JonosBukkitUtils/blob/master/src/jdz/bukkitUtils/components/events/Listener.java) interfaces. These extend the bukkit versions, provide the QOL methods:
+I've also written a custom abstract [Event](../../blob/master/src/jdz/bukkitUtils/components/events/Event.java) class, and [Cancellable](../../blob/master/src/jdz/bukkitUtils/components/events/Cancellable.java) and [Listener](https://github.com/Jonodonozym/JonosBukkitUtils/blob/master/src/jdz/bukkitUtils/components/events/Listener.java) interfaces. These extend the bukkit versions, providing the QOL methods:
 - event.call()
 - listener.registerEvents(plugin)
 - cancellable.cancel()
